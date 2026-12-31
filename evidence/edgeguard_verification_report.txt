@@ -1,0 +1,68 @@
+================================================================
+EdgeGuard Full-Stack Verification Report (Server + Agent + Qt5)
+Date: 2026-12-31 16:13:19 CST
+Kernel: Linux LAPTOP-32C5JEAL 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+Qt5: Using Qt version 5.15.13 in /usr/lib/x86_64-linux-gnu
+================================================================
+
+=== 1. BUILD RELEASE (-O3) ===
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/wws/build/edgeguard_rel
+[1/8] Automatic MOC for target edgeguard_server_lib
+[2/7] Building CXX object CMakeFiles/edgeguard_server_lib.dir/src/server/edgeguard_server.cpp.o
+[3/7] Linking CXX static library libedgeguard_server_lib.a
+[4/7] Building CXX object CMakeFiles/edgeguard_server.dir/src/server/server_main.cpp.o
+[5/7] Linking CXX executable edgeguard_server
+[6/7] Building CXX object CMakeFiles/edgeguard_integration_test.dir/test/edgeguard_integration_test.cpp.o
+[7/7] Linking CXX executable edgeguard_integration_test
+
+=== 2. INTEGRATION TEST (RELEASE + ASan/UBSan + TSan) ===
+[PASS] TestBusinessEndToEnd (dup_kick=1, alert_sqlite=1, resolve=1, ctrl_ack=1, video_congestion_drops=13)
+EDGEGUARD_INTEGRATION_TESTS_PASSED
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/wws/build/edgeguard_asan
+[1/6] Automatic MOC for target edgeguard_server_lib
+[2/5] Building CXX object CMakeFiles/edgeguard_server_lib.dir/src/server/edgeguard_server.cpp.o
+[3/5] Linking CXX static library libedgeguard_server_lib.a
+[4/5] Building CXX object CMakeFiles/edgeguard_integration_test.dir/test/edgeguard_integration_test.cpp.o
+[5/5] Linking CXX executable edgeguard_integration_test
+[PASS] TestBusinessEndToEnd (dup_kick=1, alert_sqlite=1, resolve=1, ctrl_ack=1, video_congestion_drops=13)
+EDGEGUARD_INTEGRATION_TESTS_PASSED
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/wws/build/edgeguard_tsan
+[1/6] Automatic MOC for target edgeguard_server_lib
+[2/5] Building CXX object CMakeFiles/edgeguard_server_lib.dir/src/server/edgeguard_server.cpp.o
+[3/5] Linking CXX static library libedgeguard_server_lib.a
+[4/5] Building CXX object CMakeFiles/edgeguard_integration_test.dir/test/edgeguard_integration_test.cpp.o
+[5/5] Linking CXX executable edgeguard_integration_test
+[PASS] TestBusinessEndToEnd (dup_kick=1, alert_sqlite=1, resolve=1, ctrl_ack=1, video_congestion_drops=13)
+EDGEGUARD_INTEGRATION_TESTS_PASSED
+
+=== 3. SERVER 1000-DEVICE TELEMETRY THROUGHPUT & 15s IDLE EVICTION ===
+[EDGEGUARD_BENCH] conns=1000 acks=3097851 qps=515912.8 p50_ms=1.801 p99_ms=3.368 max_ms=23.348
+[EDGEGUARD_SERVER_READY] port=23101 threads=4 idle_ms=30000 db=/tmp/eg_bench.db fd_base=23 rss_kb=5940
+[EDGEGUARD_SERVER_SUMMARY] accepted=1000 closed=1000 active=0 frames_ok=3098851 telemetry_rx=3098851 video_rx=0 video_dropped=0 alerts_persisted=0 control_routed=0 dup_kicks=0 proto_err=0 fd_final=22 rss_kb=14880 hwm_kb=14880
+[EDGEGUARD_IDLE] total=1000 evicted=1000 first_ms=14984 last_ms=15043
+[EDGEGUARD_IDLE_FD_LIVE] fd_after_15s_evict=23
+[EDGEGUARD_SERVER_READY] port=23102 threads=4 idle_ms=15000 db=/tmp/eg_idle.db fd_base=23 rss_kb=5904
+[EDGEGUARD_SERVER_SUMMARY] accepted=1000 closed=1000 active=0 frames_ok=0 telemetry_rx=0 video_rx=0 video_dropped=0 alerts_persisted=0 control_routed=0 dup_kicks=0 proto_err=0 fd_final=22 rss_kb=14688 hwm_kb=14688
+
+=== 4. FULL-STACK LIVE E2E: SERVER + 3 VIRTUAL AGENTS + QT5 CONSOLE (WITH RECONNECT & SCREENSHOT) ===
+QStandardPaths: wrong permissions on runtime directory /mnt/wslg/runtime-dir, 0777 instead of 0700
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint32_t'
+QMetaMethod::invoke: Unable to handle unregistered datatype 'uint64_t'
+[E2E_FAULT_INJECT] Restarting EdgeGuard Server mid-session to verify Qt5 exponential-backoff auto-reconnect...
+[CONSOLE_SCREENSHOT_SAVED] /mnt/e/嵌入式/projects/edgeguard/evidence/edgeguard_console_live.png (1280x780)
+[QT5_CONSOLE_PERF] telemetry_samples=3276 video_frames=84 alerts=1 ctrl_acks_ok=0 resolve_acks_ok=0 reconnects_ok=1 avg_fps=61.985 ui_p50_ms=0 ui_p99_ms=0.873206 ui_max_ms=36.3944 rss_start_kb=54452 rss_end_kb=123600 db_events=1
+[EDGEGUARD_SERVER_READY] port=23103 threads=4 idle_ms=15000 db=/tmp/eg_live.db fd_base=23 rss_kb=5920
+[EDGEGUARD_SERVER_SUMMARY] accepted=4 closed=0 active=4 frames_ok=3820 telemetry_rx=3720 video_rx=93 video_dropped=0 alerts_persisted=1 control_routed=0 dup_kicks=0 proto_err=0 fd_final=26 rss_kb=6168 hwm_kb=6168
+[EDGEGUARD_SERVER_READY] port=23103 threads=4 idle_ms=15000 db=/tmp/eg_live.db fd_base=23 rss_kb=5908
+[EDGEGUARD_SERVER_SUMMARY] accepted=1 closed=1 active=0 frames_ok=2 telemetry_rx=0 video_rx=0 video_dropped=0 alerts_persisted=0 control_routed=0 dup_kicks=0 proto_err=0 fd_final=22 rss_kb=6016 hwm_kb=6016
